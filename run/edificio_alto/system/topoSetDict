@@ -1,0 +1,16 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+actions
+(
+    {
+        name    buildingCells;
+        type    cellSet;
+        action  new;
+        source  boxToCell;
+        box     (40 90 0) (60 110 100);
+    }
+    {
+        name    buildingCells;
+        type    cellSet;
+        action  invert; // Esta linha faz a magia: seleciona tudo EXCETO o prédio
+    }
+);

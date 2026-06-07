@@ -1,0 +1,8 @@
+zDir            (0 0 1);
+        flowDir         (1 0 0);
+        z0              uniform 0.1;
+        zGround         uniform 0;       // Adicionado 'uniform'
+        Zref            uniform 10;      // Adicionado 'uniform'
+        Uref            uniform 20;      // Adicionado 'uniform'
+        kappa           0.41;
+        Cmu             0.09;

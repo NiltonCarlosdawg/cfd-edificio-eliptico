@@ -1,0 +1,25 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+;
+application     pimpleFoam; // O solver para vento turbulento
+libs ( "libatmosphericModels.so" );
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         100;         // Simular 100 segundos de vento
+deltaT          0.01;        // Passo de tempo pequeno para capturar oscilações
+writeControl    adjustableRunTime;
+writeInterval   5;           // Salvar resultados a cada 5 segundos
+writeFormat     ascii;
+writePrecision  6;
+timeFormat      general;
+timePrecision   6;
+
+// Ativa a ajuste automático do deltaT para manter a simulação estável
+adjustTimeStep  yes;
+maxCo           2;           // Número de Courant máximo (estabilidade)

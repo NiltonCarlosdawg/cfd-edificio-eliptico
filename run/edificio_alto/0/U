@@ -1,0 +1,57 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  11
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       volVectorField;
+    location    "0";
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (20 0 0);
+
+boundaryField
+{
+inlet
+    {
+        type            atmBoundaryLayerInletVelocity;
+        zDir            (0 0 1);
+        flowDir         (1 0 0);
+        z0              uniform 0.1;
+        zGround         uniform 0;
+        Zref            10;      // Remova o 'uniform' aqui
+        Uref            20;      // Remova o 'uniform' aqui
+        kappa           0.41;
+        Cmu             0.09;
+        value           uniform (20 0 0);
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    ground
+    {
+        type            noSlip;
+    }
+
+    atmosphere
+    {
+        type            slip;
+    }
+
+    building
+    {
+        type            noSlip;
+    }
+}
+// ************************************************************************* //

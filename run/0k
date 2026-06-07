@@ -1,0 +1,32 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Ficheiro: 0/k (Turbulência)
+\*---------------------------------------------------------------------------*/
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 100.64;
+
+boundaryField
+{
+    inlet
+    {
+        type            atmBoundaryLayerInletK;
+        Uref            35.0;
+        Zref            10.0;
+        z0              uniform 1.0;
+    }
+
+    outlet
+    {
+        type            zeroGradient;
+    }
+
+    building, ground
+    {
+        type            kqRWallFunction;
+        value           uniform 100.64;
+    }
+
+    sides, top
+    {
+        type            symmetry;
+    }
+}

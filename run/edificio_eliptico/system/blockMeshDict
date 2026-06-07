@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Ficheiro: system/blockMeshDict
+  Projeto: Edifício Elíptico - Luanda (145m)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Escala em metros
+convertToMeters 1;
+
+// Coordenadas dos vértices (Caixa de 2175m x 1450m x 725m)
+vertices
+(
+    (-435 -725  0)  // 0: Inlet inferior esquerdo
+    (1740 -725  0)  // 1: Outlet inferior esquerdo
+    (1740  725  0)  // 2: Outlet inferior direito
+    (-435  725  0)  // 3: Inlet inferior direito
+    (-435 -725 725) // 4: Inlet superior esquerdo
+    (1740 -725 725) // 5: Outlet superior esquerdo
+    (1740  725 725) // 6: Outlet superior direito
+    (-435  725 725) // 7: Inlet superior direito
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (100 60 40) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces ((0 4 7 3));
+    }
+    outlet
+    {
+        type patch;
+        faces ((1 2 6 5));
+    }
+    ground
+    {
+        type wall;
+        faces ((0 1 2 3));
+    }
+    top
+    {
+        type symmetry;
+        faces ((4 5 6 7));
+    }
+    sides
+    {
+        type symmetry;
+        faces ((0 4 5 1) (3 7 6 2));
+    }
+);
+
+// ************************************************************************* //

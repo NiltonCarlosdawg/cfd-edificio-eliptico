@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+actions
+(
+    // 1. Seleciona as células que NÃO são o edifício (o ar)
+    {
+        name    airCells;
+        type    cellSet;
+        action  new;
+        source  allToCell;
+    }
+    {
+        name    airCells;
+        type    cellSet;
+        action  delete;
+        source  cylinderToCell;
+        sourceInfo
+        {
+            p1      (0 0 0);      
+            p2      (0 0 145);    
+            radius  15;           
+        }
+    }
+);

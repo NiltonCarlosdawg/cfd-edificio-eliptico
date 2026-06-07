@@ -1,0 +1,6 @@
+startFrom       latestTime;  // Continua do segundo 2
+startTime       0;           // (Ignorado quando latestTime está ativo)
+stopAt          endTime;
+endTime         80;          // O novo limite que você quer atingir
+deltaT          0.05;        // Passo de tempo
+writeInterval   10;          // Grava resultados a cada 10s para não encher o disco

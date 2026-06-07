@@ -1,0 +1,40 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Ficheiro: 0/U (Velocidade)
+\*---------------------------------------------------------------------------*/
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (18.87 0 0); // Começa com a velocidade da base
+
+boundaryField
+{
+    inlet
+    {
+        type            atmBoundaryLayerInlet;
+        flowDir         (1 0 0);
+        zDir            (0 0 1);
+        Uref            35.0;      // Velocidade básica vb,0
+        Zref            10.0;      // Altura de referência
+        z0              uniform 1.0; // Rugosidade Urbana (Cat IV)
+    }
+
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform (0 0 0);
+        value           uniform (18.87 0 0);
+    }
+
+    building
+    {
+        type            noSlip;    // Condição de aderência na elipse
+    }
+
+    ground
+    {
+        type            noSlip;
+    }
+
+    sides, top
+    {
+        type            symmetry;
+    }
+}

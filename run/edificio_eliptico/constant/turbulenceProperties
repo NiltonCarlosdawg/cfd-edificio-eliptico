@@ -1,0 +1,26 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Ficheiro: constant/turbulenceProperties
+  Projeto: Edifício Elíptico - Luanda (145m)
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      turbulenceProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+simulationType  RAS; // Reynolds-Averaged Simulation
+
+RAS
+{
+    RASModel        kOmegaSST; // Modelo escolhido para a geometria elíptica
+
+    turbulence      on;
+
+    printCoeffs     on;
+}
+
+// ************************************************************************* //

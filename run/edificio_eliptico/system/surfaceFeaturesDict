@@ -1,0 +1,16 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeaturesDict;
+}
+
+surfaces
+(
+    "edificio.stl"
+);
+
+// Ângulo para identificar arestas (150 graus é ideal para elipses suaves)
+includedAngle 150;

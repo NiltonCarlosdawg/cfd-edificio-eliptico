@@ -1,0 +1,19 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  Ficheiro: 0/p (Pressão Cinemática)
+\*---------------------------------------------------------------------------*/
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    inlet, ground, building, sides, top
+    {
+        type            zeroGradient;
+    }
+
+    outlet
+    {
+        type            fixedValue;
+        value           uniform 0;
+    }
+}

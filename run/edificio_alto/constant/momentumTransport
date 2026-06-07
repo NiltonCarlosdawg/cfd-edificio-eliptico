@@ -1,0 +1,28 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://openfoam.org
+    \\  /    A nd           | Version:  11
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      momentumTransport;
+}
+
+// Ativa a simulação de turbulência
+simulationType  RAS;
+
+RAS
+{
+    // Modelo k-Epsilon: O padrão para vento em edifícios
+    model           kEpsilon;
+
+    // Ativa o cálculo da turbulência
+    turbulence      on;
+
+    // Permite que o solver imprima coeficientes padrão
+    printCoeffs     on;
+}

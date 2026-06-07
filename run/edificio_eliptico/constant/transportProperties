@@ -1,0 +1,14 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+
+// O OpenFOAM 11 prefere "Newtonian" ou "constant"
+transportModel  Newtonian;
+
+// Viscosidade cinemática do ar (m²/s)
+nu              [0 2 -1 0 0 0 0] 1.5e-05;

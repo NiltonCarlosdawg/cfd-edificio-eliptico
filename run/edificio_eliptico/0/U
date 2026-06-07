@@ -1,0 +1,60 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+// Velocidade inicial no domínio (use a média do topo e base)
+internalField   uniform (30 0 0); 
+
+boundaryField
+{
+inlet
+    {
+        type            uniformFixedValue;
+        uniformValue    table
+        (
+            (0      (0 0 0))
+            (10     (18.87 0 0))
+            (72.5   (35.11 0 0))
+            (145    (40.74 0 0))
+            (300    (45.00 0 0))
+        );
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform (0 0 0);
+        value           uniform (30 0 0);
+    }
+
+    ground
+    {
+        type            noSlip;
+    }
+
+    frontAndBack
+    {
+        type            empty;
+    }
+
+    top
+    {
+        type            symmetry;
+    }
+
+    sides
+    {
+        type            symmetry;
+    }
+
+    edificio
+    {
+        type            noSlip;
+    }
+}
